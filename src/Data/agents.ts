@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import type { Agent } from "../types";
+=======
+import type { Agent } from "../types.ts";
+>>>>>>> cca12ef (v.0.0.1)
 
 export const AGENTS: Agent[] = [
   {
