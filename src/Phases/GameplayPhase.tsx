@@ -45,11 +45,8 @@ export function GameplayPhase({
           </p>
         </div>
         <p className="text-xs text-neutral-500">
-<<<<<<< HEAD
-          Host: enter each player's score for this round.
-=======
-          Enter each player's score for this round.
->>>>>>> cca12ef (v.0.0.1)
+          Host: enter each player's score for this round. Enter each player's
+          score for this round.
         </p>
         <div className="grid grid-cols-2 gap-4">
           {PLAYER_IDS.map((p) => (

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 import type { GameEvent } from "../types";
-=======
-import type { GameEvent } from "../types.ts";
->>>>>>> cca12ef (v.0.0.1)
 
 export const EVENT_POOL: GameEvent[] = [
   {

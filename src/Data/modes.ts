@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 import type { ClassGroup, ModeConfig } from "../types";
-=======
-import type { ClassGroup, ModeConfig } from "../types.ts";
->>>>>>> cca12ef (v.0.0.1)
 
 export const CLASS_GROUPS: ClassGroup[] = [
   { label: "Attack", specialties: ["Attack"] },
