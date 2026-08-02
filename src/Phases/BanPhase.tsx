@@ -1,11 +1,13 @@
 import type { Agent, ClassGroup, PlayerId } from "../types";
 import { Card } from "../Components/Card";
-import { Button } from "../Components/Button";
+import { AgentPool } from "../Components/AgentPool";
 import { Pill } from "../Components/Pill";
+import { useState } from "react";
 
 interface BanPhaseProps {
   pool: Agent[];
   classGroups: ClassGroup[];
+  banned: string[];
   bannedGroups: string[];
   banIndex: number;
   banTurn: PlayerId | null;
@@ -16,12 +18,14 @@ interface BanPhaseProps {
 export function BanPhase({
   pool,
   classGroups,
+  banned,
   bannedGroups,
   banIndex,
   banTurn,
   displayName,
   onBan,
 }: BanPhaseProps) {
+  const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null);
   return (
     <Card>
       <div>
@@ -31,41 +35,17 @@ export function BanPhase({
         <Pill tone={banTurn ?? "neutral"}>{displayName(banTurn)}'s ban</Pill>
       </div>
       <div>
-        {classGroups.map((group) => {
-          const locked = bannedGroups.includes(group.label);
-          return (
-            <div
-              key={group.label}
-              className={`rounded-md border p-3 transition ${
-                locked
-                  ? "border-neutral-800 bg-neutral-900/40 opacity-40"
-                  : "border-neutral-700"
-              }`}
-            >
-              <p
-                className={`text-xs mb-2 ${locked ? "text-neutral-600" : "text-neutral-400"}`}
-              >
-                {group.label}
-                {locked && " — banned, locked out"}
-              </p>
-              <div>
-                {pool
-                  .filter((a) => group.specialties.includes(a.specialty))
-                  .map((a) => (
-                    <Button
-                      key={a.id}
-                      variant="ghost"
-                      disabled={locked}
-                      onClick={() => onBan(a)}
-                      className={locked ? "grayscale" : ""}
-                    >
-                      {a.name}
-                    </Button>
-                  ))}
-              </div>
-            </div>
-          );
-        })}
+        <AgentPool
+          agents={pool}
+          banned={banned}
+          showBanOverlay={true}
+          unavailableGroups={bannedGroups}
+          selection={(a) => a.id === selectedAgent?.id ? (banTurn === "p2" ? "selected-p2" : "selected-p1") : "none"}
+          onClick={setSelectedAgent}
+          onConfirm={(a) => { onBan(a); setSelectedAgent(null); }}
+          confirmLabel="BAN"
+          confirmColor="#E63946"
+        />
       </div>
     </Card>
   );

@@ -93,10 +93,7 @@ export function useGameState() {
     [banned],
   );
 
-  const pool = useMemo(
-    () => AGENTS.filter((a) => !banned.includes(a.id)),
-    [banned],
-  );
+  const pool = useMemo( () => AGENTS, [] );
 
   function displayName(p: PlayerId | null): string {
     if (!p) return "";
