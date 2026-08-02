@@ -371,8 +371,8 @@ export const AGENTS: Agent[] = [
     price: 3,
   },
   {
-    id: "caeser",
-    name: "Caeser King",
+    id: "caesar",
+    name: "Caesar King",
     s_rank: true,
     attribute: "Physical",
     specialty: "Defense",
